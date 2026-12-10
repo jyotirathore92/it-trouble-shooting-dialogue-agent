@@ -254,6 +254,21 @@ def test_api_error_gives_friendly_reply_and_logs_cause():
     assert [t["role"] for t in stored_turns(sid)] == ["user", "assistant"]
 
 
+def test_api_error_mid_turn_keeps_earlier_events():
+    # Round 1 runs tools; round 2 fails. Found in a real run: the log lost round 1.
+    llm = FakeLLM([
+        tool_reply(("record_symptom", {"symptom": "slow internet"}),
+                   ("check_network", {"device_id": "LAP-0388"})),
+        api_error(),
+    ])
+    sid = memory.create_session()
+    reply, events = orc.handle_turn(sid, "LAP-0388 has slow internet", llm, "fake-model")
+    assert reply == orc.API_ERROR_REPLY
+    assert [(e["round"], e["name"]) for e in events] == [
+        (1, "record_symptom"), (1, "check_network"), (2, "llm_api_error")]
+    assert "check_network on LAP-0388" in memory.get_context(sid)
+
+
 def test_empty_model_reply_is_replaced_and_saved():
     llm = FakeLLM([text_reply("")])
     sid = memory.create_session()

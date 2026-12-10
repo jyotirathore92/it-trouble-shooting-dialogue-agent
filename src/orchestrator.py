@@ -229,6 +229,14 @@ def execute_tool_call(session_id: str, name: str, args: dict) -> dict:
 MAX_TOOL_ROUNDS = 5
 FALLBACK_REPLY = ("I could not complete the checks for this problem. "
                   "Please contact the helpdesk with the details above.")
+API_ERROR_REPLY = ("The AI service is not responding right now. "
+                   "Please try again in a moment; your session has been kept.")
+
+
+def _api_error_event(error: APIError, round_number: int) -> dict:
+    """The real cause of an LLM failure, for the log; never shown to the user."""
+    return {"round": round_number, "name": "llm_api_error", "args": {},
+            "outcome": {"ok": False, "error": f"{type(error).__name__}: {error}"}}
 
 
 def run_agent_loop(client: OpenAI, model: str, session_id: str) -> tuple[str, list[dict]]:
@@ -242,7 +250,14 @@ def run_agent_loop(client: OpenAI, model: str, session_id: str) -> tuple[str, li
     events = []
 
     for round_number in range(1, MAX_TOOL_ROUNDS + 1):
-        choice = call_llm(client, model, messages)
+        try:
+            choice = call_llm(client, model, messages)
+        except APIError as error:
+            # Network failure, timeout, rate limit or server error (after the SDK's
+            # own retry). Keep the events of earlier rounds: those tools really ran
+            # and memory was updated, so the log must show them.
+            events.append(_api_error_event(error, round_number))
+            return API_ERROR_REPLY, events
         message = choice.message
 
         if not message.tool_calls:
@@ -278,8 +293,6 @@ def run_agent_loop(client: OpenAI, model: str, session_id: str) -> tuple[str, li
 MAX_INPUT_CHARS = 1000
 MAX_REPLY_CHARS = 1500
 EMPTY_REPLY_FALLBACK = "Sorry, I couldn't produce an answer. Could you rephrase your problem?"
-API_ERROR_REPLY = ("The AI service is not responding right now. "
-                   "Please try again in a moment; your session has been kept.")
 
 # Text that looks like a password or API key. Checked BEFORE the message is saved
 # or sent to the LLM, so a secret never reaches the database, the provider or a
@@ -345,12 +358,9 @@ def handle_turn(session_id: str, user_text: str, client: OpenAI, model: str) -> 
     try:
         reply, events = run_agent_loop(client, model, session_id)
     except APIError as error:
-        # Network failure, timeout, rate limit or server error, after the SDK's
-        # own retry. The session and memory are kept so the user can try again.
-        # The real cause goes into events (for the log), never to the user.
-        reply = API_ERROR_REPLY
-        events = [{"round": 0, "name": "llm_api_error", "args": {},
-                   "outcome": {"ok": False, "error": f"{type(error).__name__}: {error}"}}]
+        # Safety net only: run_agent_loop already handles API errors around each
+        # LLM call. The session and memory are kept so the user can try again.
+        reply, events = API_ERROR_REPLY, [_api_error_event(error, 0)]
 
     reply = validate_output(reply)
     # Saved even when it is an error reply, so stored history matches what the user saw.
