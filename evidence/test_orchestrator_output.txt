@@ -1,0 +1,46 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\Python313\python.exe
+rootdir: C:\Users\jyoti\aiml_2025_bits\Sem 3\Conversational AI\Assignment\Assignment 1\it-troubling-shooting-dialogue-agent
+plugins: anyio-4.11.0, langsmith-0.10.2
+collecting ... collected 38 items
+
+tests/test_orchestrator.py::test_preprocess_rejects_empty_long_and_secrets[] PASSED [  2%]
+tests/test_orchestrator.py::test_preprocess_rejects_empty_long_and_secrets[   ] PASSED [  5%]
+tests/test_orchestrator.py::test_preprocess_rejects_empty_long_and_secrets[None] PASSED [  7%]
+tests/test_orchestrator.py::test_preprocess_rejects_empty_long_and_secrets[text3] PASSED [ 10%]
+tests/test_orchestrator.py::test_preprocess_rejects_empty_long_and_secrets[my password is Hunter2!] PASSED [ 13%]
+tests/test_orchestrator.py::test_preprocess_rejects_empty_long_and_secrets[password: abc123] PASSED [ 15%]
+tests/test_orchestrator.py::test_preprocess_rejects_empty_long_and_secrets[passcode=1234] PASSED [ 18%]
+tests/test_orchestrator.py::test_preprocess_rejects_empty_long_and_secrets[my key is AIzaSyXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX] PASSED [ 21%]
+tests/test_orchestrator.py::test_preprocess_rejects_empty_long_and_secrets[gsk_aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa] PASSED [ 23%]
+tests/test_orchestrator.py::test_preprocess_rejects_empty_long_and_secrets[sk-bbbbbbbbbbbbbbbbbbbbbbbbbbbbbb] PASSED [ 26%]
+tests/test_orchestrator.py::test_preprocess_allows_password_problems_without_a_secret[My password is expired and Outlook won't open] PASSED [ 28%]
+tests/test_orchestrator.py::test_preprocess_allows_password_problems_without_a_secret[I forgot my password] PASSED [ 31%]
+tests/test_orchestrator.py::test_preprocess_allows_password_problems_without_a_secret[My password is not working] PASSED [ 34%]
+tests/test_orchestrator.py::test_preprocess_trims_and_collapses_spaces PASSED [ 36%]
+tests/test_orchestrator.py::test_empty_reply_becomes_fallback[] PASSED   [ 39%]
+tests/test_orchestrator.py::test_empty_reply_becomes_fallback[   ] PASSED [ 42%]
+tests/test_orchestrator.py::test_empty_reply_becomes_fallback[None] PASSED [ 44%]
+tests/test_orchestrator.py::test_long_reply_is_trimmed PASSED            [ 47%]
+tests/test_orchestrator.py::test_normal_reply_is_unchanged PASSED        [ 50%]
+tests/test_orchestrator.py::test_bad_arguments_raise[{not json] PASSED   [ 52%]
+tests/test_orchestrator.py::test_bad_arguments_raise[[1, 2]] PASSED      [ 55%]
+tests/test_orchestrator.py::test_bad_arguments_raise["text"] PASSED      [ 57%]
+tests/test_orchestrator.py::test_empty_arguments_become_empty_dict PASSED [ 60%]
+tests/test_orchestrator.py::test_record_symptom_is_stored_in_memory PASSED [ 63%]
+tests/test_orchestrator.py::test_blank_fix_returns_error_instead_of_raising PASSED [ 65%]
+tests/test_orchestrator.py::test_successful_check_is_saved_with_normalised_id PASSED [ 68%]
+tests/test_orchestrator.py::test_failed_or_unknown_call_is_not_saved[check_network-args0] PASSED [ 71%]
+tests/test_orchestrator.py::test_failed_or_unknown_call_is_not_saved[format_disk-args1] PASSED [ 73%]
+tests/test_orchestrator.py::test_text_answer_needs_one_call_and_no_events PASSED [ 76%]
+tests/test_orchestrator.py::test_parallel_tool_calls_are_executed_and_answered PASSED [ 78%]
+tests/test_orchestrator.py::test_second_request_carries_signature_and_one_tool_message_per_call PASSED [ 81%]
+tests/test_orchestrator.py::test_invalid_json_arguments_are_reported_to_the_model PASSED [ 84%]
+tests/test_orchestrator.py::test_loop_stops_after_max_rounds_with_fallback PASSED [ 86%]
+tests/test_orchestrator.py::test_rejected_input_is_not_saved_or_sent PASSED [ 89%]
+tests/test_orchestrator.py::test_normal_turn_saves_user_and_assistant_turns PASSED [ 92%]
+tests/test_orchestrator.py::test_api_error_gives_friendly_reply_and_logs_cause PASSED [ 94%]
+tests/test_orchestrator.py::test_empty_model_reply_is_replaced_and_saved PASSED [ 97%]
+tests/test_orchestrator.py::test_next_turn_prompt_contains_memory_and_previous_turns PASSED [100%]
+
+============================= 38 passed in 2.71s ==============================
