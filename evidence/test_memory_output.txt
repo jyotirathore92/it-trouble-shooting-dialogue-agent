@@ -1,0 +1,30 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\jyoti\aiml_2025_bits\Sem 3\Conversational AI\Assignment\Assignment 1\it-troubling-shooting-dialogue-agent
+plugins: anyio-4.11.0, langsmith-0.10.2
+collecting ... collected 21 items
+
+tests/test_memory.py::test_new_session_has_expected_id_format_and_exists PASSED [  4%]
+tests/test_memory.py::test_unknown_session_does_not_exist PASSED         [  9%]
+tests/test_memory.py::test_two_sessions_get_different_ids PASSED         [ 14%]
+tests/test_memory.py::test_recent_turns_are_oldest_first PASSED          [ 19%]
+tests/test_memory.py::test_recent_turns_keeps_only_the_newest PASSED     [ 23%]
+tests/test_memory.py::test_invalid_role_is_rejected PASSED               [ 28%]
+tests/test_memory.py::test_duplicate_symptom_is_stored_once PASSED       [ 33%]
+tests/test_memory.py::test_symptom_whitespace_is_cleaned PASSED          [ 38%]
+tests/test_memory.py::test_blank_symptom_is_rejected[] PASSED            [ 42%]
+tests/test_memory.py::test_blank_symptom_is_rejected[   ] PASSED         [ 47%]
+tests/test_memory.py::test_blank_symptom_is_rejected[None] PASSED        [ 52%]
+tests/test_memory.py::test_fix_is_listed_under_do_not_suggest_heading PASSED [ 57%]
+tests/test_memory.py::test_new_session_context_says_none_recorded PASSED [ 61%]
+tests/test_memory.py::test_full_session_context_contains_every_fact PASSED [ 66%]
+tests/test_memory.py::test_check_without_findings_says_no_problems_found PASSED [ 71%]
+tests/test_memory.py::test_device_checked_twice_is_listed_once PASSED    [ 76%]
+tests/test_memory.py::test_one_sessions_facts_never_appear_in_another PASSED [ 80%]
+tests/test_memory.py::test_context_for_unknown_session_raises PASSED     [ 85%]
+tests/test_memory.py::test_writing_to_unknown_session_raises PASSED      [ 90%]
+tests/test_memory.py::test_sql_injection_text_is_stored_as_plain_text PASSED [ 95%]
+tests/test_memory.py::test_memory_survives_a_process_restart PASSED      [100%]
+
+============================= 21 passed in 2.52s ==============================
