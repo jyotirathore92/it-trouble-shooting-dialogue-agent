@@ -1,0 +1,44 @@
+============================= test session starts =============================
+platform win32 -- Python 3.13.0, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\jyoti\aiml_2025_bits\Sem 3\Conversational AI\Assignment\Assignment 1\it-troubling-shooting-dialogue-agent
+plugins: anyio-4.11.0, langsmith-0.10.2
+collecting ... collected 35 items
+
+tests/test_tools.py::test_every_schema_has_a_function_and_vice_versa PASSED [  2%]
+tests/test_tools.py::test_schemas_serialise_to_json PASSED               [  5%]
+tests/test_tools.py::test_designed_fault_is_found[check_network-args0-DNS lookups are failing] PASSED [  8%]
+tests/test_tools.py::test_designed_fault_is_found[check_disk_space-args1-Disk almost full] PASSED [ 11%]
+tests/test_tools.py::test_designed_fault_is_found[check_network-args2-Weak Wi-Fi signal] PASSED [ 14%]
+tests/test_tools.py::test_designed_fault_is_found[check_service_status-args3-outlook service is stopped] PASSED [ 17%]
+tests/test_tools.py::test_designed_fault_is_found[check_system_resources-args4-High CPU use] PASSED [ 20%]
+tests/test_tools.py::test_designed_fault_is_found[check_system_resources-args5-restart is pending] PASSED [ 22%]
+tests/test_tools.py::test_designed_fault_is_found[check_service_status-args6-vpn service is stopped] PASSED [ 25%]
+tests/test_tools.py::test_designed_fault_is_found[check_network-args7-Weak Wi-Fi signal] PASSED [ 28%]
+tests/test_tools.py::test_designed_fault_is_found[check_disk_space-args8-Disk almost full] PASSED [ 31%]
+tests/test_tools.py::test_designed_fault_is_found[check_printer-args9-offline] PASSED [ 34%]
+tests/test_tools.py::test_designed_fault_is_found[check_printer-args10-paper jam] PASSED [ 37%]
+tests/test_tools.py::test_healthy_device_has_no_findings[check_network] PASSED [ 40%]
+tests/test_tools.py::test_healthy_device_has_no_findings[check_disk_space] PASSED [ 42%]
+tests/test_tools.py::test_healthy_device_has_no_findings[check_system_resources] PASSED [ 45%]
+tests/test_tools.py::test_healthy_printer_has_no_findings PASSED         [ 48%]
+tests/test_tools.py::test_device_id_and_service_are_normalised PASSED    [ 51%]
+tests/test_tools.py::test_invalid_arguments_are_rejected[check_network-args0-Missing required argument] PASSED [ 54%]
+tests/test_tools.py::test_invalid_arguments_are_rejected[check_network-args1-must be text] PASSED [ 57%]
+tests/test_tools.py::test_invalid_arguments_are_rejected[check_network-args2-not a valid device ID] PASSED [ 60%]
+tests/test_tools.py::test_invalid_arguments_are_rejected[check_network-args3-not a valid device ID] PASSED [ 62%]
+tests/test_tools.py::test_invalid_arguments_are_rejected[check_network-args4-not found] PASSED [ 65%]
+tests/test_tools.py::test_invalid_arguments_are_rejected[check_network-args5-not a valid device ID] PASSED [ 68%]
+tests/test_tools.py::test_invalid_arguments_are_rejected[check_printer-args6-not a valid printer ID] PASSED [ 71%]
+tests/test_tools.py::test_invalid_arguments_are_rejected[check_printer-args7-not found] PASSED [ 74%]
+tests/test_tools.py::test_invalid_arguments_are_rejected[check_service_status-args8-Unknown service] PASSED [ 77%]
+tests/test_tools.py::test_invalid_arguments_are_rejected[check_service_status-args9-Missing required argument 'service'] PASSED [ 80%]
+tests/test_tools.py::test_not_found_error_does_not_list_real_ids PASSED  [ 82%]
+tests/test_tools.py::test_unknown_tool_is_rejected PASSED                [ 85%]
+tests/test_tools.py::test_non_dict_arguments_are_rejected PASSED         [ 88%]
+tests/test_tools.py::test_extra_arguments_are_ignored PASSED             [ 91%]
+tests/test_tools.py::test_bug_inside_a_tool_returns_generic_error PASSED [ 94%]
+tests/test_tools.py::test_changing_a_result_does_not_change_the_source_data PASSED [ 97%]
+tests/test_tools.py::test_changing_a_shared_section_does_not_affect_other_devices PASSED [100%]
+
+============================= 35 passed in 0.15s ==============================

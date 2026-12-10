@@ -1,0 +1,17 @@
+# Secrets: real keys live only in .env (see .env.example)
+.env
+
+# Python generated files
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# Local SQLite memory database (created at runtime)
+*.db
+
+# Personal Claude Code settings
+.claude/settings.local.json
+
+# Course material: not ours to publish
+Conversational_AI_Assignment_*.docx
